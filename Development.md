@@ -1,7 +1,7 @@
 [English](Development) | [한국어](개발-가이드) | [日本語](開発ガイド) | [中文](开发指南)
 
 How to run VRCLT from source, test it, build the exe, and ship a release.
-To install and use the app, see the [README](https://github.com/shgeum/VRCLT/blob/main/README.md).
+To install and use the app, see the [README](https://github.com/VRCLT/VRCLT/blob/main/README.md).
 
 ## Running From Source
 
@@ -91,7 +91,7 @@ release\vrclt-v<version>-windows-x64.exe.sha256
   commit and creates the GitHub Release with the exe, its `.sha256`, and the
   notes.
 - The full checklist, including live engine and headset checks, is in
-  [docs/RELEASING.md](https://github.com/shgeum/VRCLT/blob/main/docs/RELEASING.md).
+  [docs/RELEASING.md](https://github.com/VRCLT/VRCLT/blob/main/docs/RELEASING.md).
 
 When you add or change a `config.yaml` key, update the
 [Configuration](Configuration) pages too.

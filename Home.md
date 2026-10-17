@@ -1,7 +1,7 @@
 # VRCLT Wiki
 
-Developer and reference pages for [VRCLT](https://github.com/shgeum/VRCLT). To install and use the app,
-start with the [README](https://github.com/shgeum/VRCLT#readme).
+Developer and reference pages for [VRCLT](https://github.com/VRCLT/VRCLT). To install and use the app,
+start with the [README](https://github.com/VRCLT/VRCLT#readme).
 
 | | English | 한국어 | 日本語 | 中文 |
 | --- | --- | --- | --- | --- |

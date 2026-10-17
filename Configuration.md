@@ -3,7 +3,7 @@
 Every `config.yaml` key with its default value. Release builds keep the file
 at `%LOCALAPPDATA%\vrclt\config.yaml`; source checkouts use `config.yaml` in the
 repository root. The `VRCLT_CONFIG` environment variable overrides either path.
-To install and use the app, see the [README](https://github.com/shgeum/VRCLT/blob/main/README.md).
+To install and use the app, see the [README](https://github.com/VRCLT/VRCLT/blob/main/README.md).
 
 Top-level and app profile settings:
 
