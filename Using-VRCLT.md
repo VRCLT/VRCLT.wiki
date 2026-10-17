@@ -53,7 +53,7 @@ captured at this moment.
 
 Dashboard:
 
-- **Simple / Full** view switch (top right). New installs start in Simple: the setup check (one line once everything is ready), the app choice (VRChat/Discord/custom), translation/subtitle toggles, their languages, your microphone with **Find my mic**, a mic level bar, and live subtitles. Full adds the text-only switch, devices, the engine button, language-list editing, spoken languages, volume, and display/app options. Microphone lists never offer `CABLE Output`, which would only feed the translated voice back. Configurations saved before v1.0.0 keep the full view.
+- **Simple / Full** view switch (top right). New installs start in Simple: the setup check (one line once everything is ready), the app choice (VRChat/Discord/custom) with VRChat's **Text only** switch, translation/subtitle toggles, their languages, your microphone with **Find my mic**, a mic level bar, the PC subtitle size and position, the UI language, and live subtitles. Full adds devices, the engine button, language-list editing, spoken languages, volume, and the window close action. Microphone lists never offer `CABLE Output`, which would only feed the translated voice back. Configurations saved before v1.0.0 keep the full view.
 - **Setup check** panel with **Auto setup**, **Find my mic**, and **Install VB-Cable**; it folds to one line when everything is ready
 - A compact status header shows the selected engine with a shortcut to its settings.
 - Main translation, subtitle, language, and audio controls stay together. Language-list editing and less-used display/app controls open in expandable sections.
