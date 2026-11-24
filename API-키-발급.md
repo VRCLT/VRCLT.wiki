@@ -114,13 +114,13 @@ gpt-realtime-translate가 말할 수 있는 출력 언어는 13개입니다. 자
    [API 요금표](https://soniox.com/pricing)를 확인하세요. 무료 크레딧은 콘솔에 표시되는
    조건에 따릅니다.
 5. VRCLT에서 **설정 → 번역·언어**를 열고 **사용할 엔진**을 `soniox`로 바꾼 뒤
-   **Soniox API 키**에 붙여 넣습니다. 기본값(`stt-rt-v5`, `tts-rt-v2`, 음성 `Daniel`)은
+   **Soniox API 키**에 붙여 넣습니다. 기본값(`stt-rt-v6`, `tts-rt-v2`, 음성 `Daniel`)은
    그대로 두고 **설정 저장 및 재시작**을 누릅니다.
 
    ![VRCLT의 Soniox 설정](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-soniox-ko.png)
 
 환경 변수 `SONIOX_API_KEY`를 쓰려면 키 칸을 비워 두고, 환경 변수를 설정한 뒤 VRCLT를
-완전히 종료했다가 다시 실행합니다. 화자 표시, **무음 중 화자 구분 유지**, 무음 중 과금은
+완전히 종료했다가 다시 실행합니다. 화자 표시, **무음 중 화자 구분 유지**, 무음 중 과금, 내 목소리 복제는
 [번역 엔진](번역-엔진)에서 설명합니다.
 
 ## 다음 단계

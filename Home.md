@@ -5,11 +5,7 @@ and live subtitles for VRChat and Discord. Start with **Installation** and
 **API Keys**.
 
 | | English | 한국어 | 日本語 | 中文 |
-| ---  |
-| ---  |
-| ---  |
-| ---  |
-| --- |
+| --- | --- | --- | --- | --- |
 | Requirements, VB-Cable, first launch, and where files live | [Installation](Installation) | [설치](설치) | [インストール](インストール) | [安装](安装) |
 | Getting a Gemini, Qwen, OpenAI, or Soniox key, with screenshots | [API Keys](API-Keys) | [API 키 발급](API-키-발급) | [APIキーの取得](APIキーの取得) | [获取 API 密钥](获取-API-密钥) |
 | How the four engines compare: languages, voices, regions | [Translation Engines](Translation-Engines) | [번역 엔진](번역-엔진) | [翻訳エンジン](翻訳エンジン) | [翻译引擎](翻译引擎) |

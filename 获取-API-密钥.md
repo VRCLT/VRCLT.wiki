@@ -104,13 +104,13 @@ API 费用计入 OpenAI Platform 账号，与 ChatGPT 订阅分开。gpt-realtim
 4. 在 **Billing** 中查看余额，必要时充值。价格见 [API 价格](https://soniox.com/pricing)；
    免费额度以控制台显示的条件为准。
 5. 在 VRCLT 中打开 **设置 → 翻译与语言**，把 **使用的引擎** 改为 `soniox`，把密钥粘贴到
-   **Soniox API 密钥**。默认值（`stt-rt-v5`、`tts-rt-v2`、语音 `Daniel`）保持不变，然后点击
+   **Soniox API 密钥**。默认值（`stt-rt-v6`、`tts-rt-v2`、语音 `Daniel`）保持不变，然后点击
    **保存设置并重启**。
 
    ![VRCLT 中的 Soniox 设置](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-soniox-zh.png)
 
 如需改用环境变量 `SONIOX_API_KEY`，请将密钥栏留空，设置环境变量后完全退出并重新启动
-VRCLT。说话人标签、**保持说话人上下文** 以及静音期间的计费，请参阅[翻译引擎](翻译引擎)。
+VRCLT。说话人标签、**保持说话人上下文**、静音期间的计费以及克隆自己的声音，请参阅[翻译引擎](翻译引擎)。
 
 ## 下一步
 

@@ -12,6 +12,7 @@ Logs are in `%LOCALAPPDATA%\vrclt\logs\vrclt.log`; the **Logs/About** tab shows 
 - Qwen 3.5 translates from the wrong language: set **My spoken language** / **Others' spoken language** (Settings, Dashboard, or the SteamVR panel). Qwen 3.5 cannot auto-detect; empty is treated as English. Qwen 3.8 (the default model) detects it automatically.
 - VR overlays do not appear: confirm SteamVR is running and `overlay.enabled` / `wrist_ui.enabled` are enabled.
 - Passthrough or subtitles feel late: start from the defaults, then lower `audio.turn_end_silence_sec`, `audio.inbound_turn_end_silence_sec`, or `audio.subtitle_finalize_silence_sec` carefully if your connection is stable.
+- The app takes several seconds to open: the single `.exe` unpacks itself on every start. Use the `.zip` build from the same release instead ([Installation](Installation)).
 - Need a clean config: use **Reset defaults** in Settings. It resets current settings while preserving the API key, output language list, subtitle language list, UI language, window close action, and selected audio devices. After an app update, vrclt also asks once whether to do this reset.
 
 ## Soniox
@@ -27,3 +28,10 @@ live preview; take turns with multiple speakers to check separation. Enable
 - No subtitles or audio: check the captured app/process, translation/subtitle
   switches, microphone, and output device, then inspect **Logs/About**. If text
   works but translated voice does not, also check **Text only** and voice output.
+- `Soniox cannot use the selected cloned voice`: the voice in **Soniox voice** was deleted,
+  belongs to another project, or failed processing. Open **Clone voice…**, pick or create a
+  voice, press **Use this voice**, and save. To use a stock voice instead, type its name,
+  for example `Daniel`.
+- A new cloned voice shows **failed**: the clip was longer than 2 minutes or is not a
+  readable audio file. Delete it and create another from a shorter or re-encoded clip.
+  The steps are in [Translation Engines](Translation-Engines).

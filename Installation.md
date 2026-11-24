@@ -12,15 +12,19 @@ Install VRCLT, connect it to VRChat or Discord, and find its files.
 
 ## 1. Download vrclt
 
-Download the latest Windows executable from [VRCLT Releases](https://github.com/VRCLT/VRCLT/releases).
-
-Use the file named like:
+Download the latest Windows build from [VRCLT Releases](https://github.com/VRCLT/VRCLT/releases). Each release
+has the same app in two forms:
 
 ```text
-vrclt-v<version>-windows-x64.exe
+vrclt-v<version>-windows-x64.exe   single file: run it, nothing to install
+vrclt-v<version>-windows-x64.zip   folder: extract it and run vrclt\vrclt.exe
 ```
 
-The release executable stores settings in:
+The zip starts several seconds faster, because the single file unpacks itself
+every time it starts. To update the folder build later, extract the new zip
+over the same folder. Both forms use the same settings.
+
+VRCLT stores its settings in:
 
 ```text
 %LOCALAPPDATA%\vrclt\config.yaml
@@ -57,7 +61,8 @@ Follow [API Keys](API-Keys) for your engine. Gemini is the default.
 
 ## 4. First launch
 
-1. Run `vrclt-v<version>-windows-x64.exe`. The Dashboard opens in the **Simple**
+1. Run `vrclt-v<version>-windows-x64.exe`, or `vrclt\vrclt.exe` from the
+   extracted zip. The Dashboard opens in the **Simple**
    view with the **Setup check** panel, which lists the API key, VB-Cable, the
    translated voice output, your microphone, and VRChat's microphone and OSC.
 2. Paste your API key in **Settings → Translation** ([API Keys](API-Keys)).

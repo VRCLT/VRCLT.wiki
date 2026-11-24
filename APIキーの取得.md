@@ -114,13 +114,13 @@ API の利用料は ChatGPT のサブスクリプションとは別に、OpenAI 
    [API 料金表](https://soniox.com/pricing) を確認してください。無料クレジットは
    コンソールに表示される条件によります。
 5. VRCLT で **設定 → 翻訳・言語** を開き、**使用するエンジン** を `soniox` にして
-   **Soniox APIキー** に貼り付けます。既定値（`stt-rt-v5`、`tts-rt-v2`、音声 `Daniel`）は
+   **Soniox APIキー** に貼り付けます。既定値（`stt-rt-v6`、`tts-rt-v2`、音声 `Daniel`）は
    そのままで **設定を保存して再起動** を押します。
 
    ![VRCLT の Soniox 設定](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-soniox-ja.png)
 
 環境変数 `SONIOX_API_KEY` を使う場合は、キー欄を空にし、環境変数を設定してから VRCLT を
-完全に終了して再起動します。話者の表示、**話者コンテキストの維持**、無音中の課金は
+完全に終了して再起動します。話者の表示、**話者コンテキストの維持**、無音中の課金、自分の声のクローンは
 [翻訳エンジン](翻訳エンジン) で説明しています。
 
 ## 次のステップ

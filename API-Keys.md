@@ -118,15 +118,15 @@ environment variable.
    [API pricing](https://soniox.com/pricing); trial credit depends on the offer
    shown in your Console.
 5. In VRCLT, open **Settings → Translation**, set **Engine** to `soniox`, paste
-   the key into **Soniox API key**, keep the defaults (`stt-rt-v5`,
+   the key into **Soniox API key**, keep the defaults (`stt-rt-v6`,
    `tts-rt-v2`, voice `Daniel`), and click **Save settings and restart**.
 
    ![Soniox settings in VRCLT](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-soniox-en.png)
 
 To use the `SONIOX_API_KEY` environment variable instead, leave the key field
 empty and fully restart VRCLT after setting the variable. Speaker labels,
-**Keep speaker context**, and billing during silence are explained in
-[Translation Engines](Translation-Engines).
+**Keep speaker context**, billing during silence, and cloning your own voice for
+translated speech are explained in [Translation Engines](Translation-Engines).
 
 ## Next
 

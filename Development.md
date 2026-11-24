@@ -29,7 +29,7 @@ Copy-Item config.example.yaml config.yaml
 | Config | `config.yaml` in the repository root |
 | Config override | `VRCLT_CONFIG` |
 | Logs | `%LOCALAPPDATA%\vrclt\logs\vrclt.log` |
-| Build output | `dist\vrclt.exe` |
+| Build output | `dist\vrclt.exe` (single file) and `dist\vrclt\` (folder) |
 
 Do not commit `config.yaml`, `.venv/`, `build/`, `dist/`, `release/`, or log
 files.
@@ -64,8 +64,9 @@ app receives audio from `CABLE Output`.
 .\.venv\Scripts\pyinstaller.exe vrclt.spec --noconfirm
 ```
 
-The build creates `dist\vrclt.exe`. Package it as a release artifact named
-after the app version in `vrclt/__init__.py`:
+The build creates `dist\vrclt.exe`, a single file, and `dist\vrclt\`, the same
+app as a folder that starts without unpacking. Package both as release
+artifacts named after the app version in `vrclt/__init__.py`:
 
 ```powershell
 .\scripts\package_release.ps1
@@ -74,6 +75,8 @@ after the app version in `vrclt/__init__.py`:
 ```text
 release\vrclt-v<version>-windows-x64.exe
 release\vrclt-v<version>-windows-x64.exe.sha256
+release\vrclt-v<version>-windows-x64.zip
+release\vrclt-v<version>-windows-x64.zip.sha256
 ```
 
 ## Branches And Releases
@@ -81,15 +84,15 @@ release\vrclt-v<version>-windows-x64.exe.sha256
 - `main` only receives merged pull requests. Work on a branch named after the
   change: `feature/<name>`, `fix/<name>`, or `docs/<name>`.
 - Every pull request runs the **Build** workflow on a Windows runner: all tests
-  and an exe build. Download the exe from the run's **Artifacts** to try the
-  change.
+  and a build of the exe and the folder zip. Download them from the run's
+  **Artifacts** to try the change.
 - To release, bump `__version__` in `vrclt/__init__.py`, add a
   `## [<version>]` section to `CHANGELOG.md`, and write
   `docs/releases/v<version>.md` (its first line is the release title). For a
   new version, the pull request check fails if either is missing.
 - Merging that pull request publishes the release: the workflow tags the merge
-  commit and creates the GitHub Release with the exe, its `.sha256`, and the
-  notes.
+  commit and creates the GitHub Release with the exe, the zip, their `.sha256`
+  files, and the notes.
 - The full checklist, including live engine and headset checks, is in
   [docs/RELEASING.md](https://github.com/VRCLT/VRCLT/blob/main/docs/RELEASING.md).
 

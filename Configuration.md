@@ -9,7 +9,7 @@ Top-level and app profile settings:
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `provider` | `gemini` | Translation engine for both pipelines: `gemini`, `qwen`, `openai`, or `soniox`. |
+| `provider` | `gemini` | Translation engine: `gemini`, `qwen`, `openai`, or `soniox`. Subtitles use it too unless `inbound.provider` names another engine. |
 | `api_key` | `""` | Gemini API key. Empty means `GEMINI_API_KEY` can be used. |
 | `model` | `gemini-3.5-live-translate-preview` | Gemini Live model name. |
 | `qwen.api_key` | `""` | DashScope API key. Empty means `DASHSCOPE_API_KEY` can be used. |
@@ -25,9 +25,9 @@ Top-level and app profile settings:
 | `openai.inbound_transcribe_model` | `""` | Source ASR for inbound subtitles. Empty (the default) shows the translated line only; set `gpt-realtime-whisper` and `overlay.show_source` to see the original too. Both ASR settings are billed per minute on top of the translation. |
 | `openai.noise_reduction` | `near_field` | Server-side input noise reduction: `near_field` (headset), `far_field` (room mic), or empty to disable. |
 | `soniox.api_key` | `""` | Soniox API key. Empty uses `SONIOX_API_KEY`. |
-| `soniox.model` | `stt-rt-v5` | Streaming speech recognition and translation model. |
+| `soniox.model` | `stt-rt-v6` | Streaming speech recognition and translation model. A saved `stt-rt-v5` moves to `stt-rt-v6` when the config loads. |
 | `soniox.tts_model` | `tts-rt-v2` | TTS model, used only when translated voice is enabled. |
-| `soniox.voice` | `Daniel` | Stock voice name or an existing custom/cloned voice ID; no automatic microphone voice cloning. |
+| `soniox.voice` | `Daniel` | Stock voice name, or the ID of a cloned voice (a UUID). **Clone voice…** in Settings creates one from your own sample; the live stream is not cloned automatically. |
 | `soniox.keep_speaker_context` | `true` | Keeps recognition sessions through short pauses, up to `soniox.speaker_context_idle_sec` of silence; the connection remains billable. When off, uses `audio.mic_idle_disconnect_sec`. The Soniox Dashboard shows this switch and the effective timeout. Reconnecting resets speaker context. |
 | `soniox.speaker_context_idle_sec` | `60.0` | Silence timeout while speaker context is enabled. Adjustable from 5 to 600 seconds in Settings; nonpositive or nonfinite values fall back to 60 seconds. |
 | `log_level` | `INFO` | Python logging level. |
@@ -82,6 +82,7 @@ Inbound subtitles:
 | Key | Default | Description |
 | --- | --- | --- |
 | `inbound.enabled` | `true` | Enables process-audio capture for subtitles. |
+| `inbound.provider` | `""` | Subtitle engine. Empty uses the translation engine (`provider`); otherwise `gemini`, `qwen`, `openai`, or `soniox`, with that engine's own API key. |
 | `inbound.target_language` | `ko` | Default BCP-47 subtitle target language. The UI can search the 70+ Gemini Live Translation languages. |
 | `inbound.source_language` | `""` | Others' spoken language; same provider rules as `outbound.source_language`. |
 | `inbound.languages` | `[ko, en, ja]` | Saved subtitle language list used by the Dashboard and wrist menu. Add only the languages you need from the UI picker. |

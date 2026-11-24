@@ -3,8 +3,14 @@
 Choose the engine under **Settings → Translation → Engine**. Keys: [API Keys](API-Keys).
 
 vrclt supports four realtime translation engines, selected by the **Translation
-engine** setting (`provider` in `config.yaml`). The choice applies to both
-directions: your voice and the inbound subtitles.
+engine** setting (`provider` in `config.yaml`). By default the choice applies
+to both directions: your voice and the inbound subtitles.
+
+Since 1.1 the subtitles can use a different engine. Pick it with **Subtitle
+engine** in the Dashboard's **Full** view or in Settings (`inbound.provider`);
+**Same as translation** keeps one engine for both. For example, Gemini can
+translate your voice while Soniox writes speaker-labeled subtitles. Each
+engine needs its own API key and bills separately.
 
 | | Gemini Live (default) | Qwen3.8 LiveTranslate | gpt-realtime-translate | Soniox |
 | --- | --- | --- | --- | --- |
@@ -13,7 +19,7 @@ directions: your voice and the inbound subtitles.
 | Works in mainland China | No | Yes (`beijing` endpoint) | No | Not verified |
 | Spoken-language detection | Automatic | Automatic (Qwen 3.5: **manual** — set "My/Their spoken language") | Automatic (the spoken-language settings are ignored) | Automatic; optional spoken-language hints |
 | Languages | 70+ BCP-47 targets, incl. `zh-Hans`/`zh-Hant` | 29 with voice + 31 more text-only; plain `zh` only (no Simplified/Traditional split); Cantonese (`yue`) is text-only | 70+ inputs, but only **13 targets** (`en es pt fr ja ru zh de ko hi id vi it`); plain `zh` only; one target per session | 60 in vrclt; plain `zh` only; no Cantonese (`yue`) |
-| Translated voice | Replicates the speaker's voice | Replicates the speaker via server-side voice cloning (`qwen.voice_clone`, default `once`); or a fixed voice with cloning off | Adapts to the speaker automatically; no voice option | Separate TTS; stock/custom voice, default `Daniel`; no automatic cloning |
+| Translated voice | Replicates the speaker's voice | Replicates the speaker via server-side voice cloning (`qwen.voice_clone`, default `once`); or a fixed voice with cloning off | Adapts to the speaker automatically; no voice option | Separate TTS; a stock voice (default `Daniel`) or a voice cloned from your own sample with **Clone voice…** |
 | Barge-in (voice interrupts) | Yes | No — overlapping speech can queue audio | No — overlapping speech can queue audio | No — overlapping speech can queue audio |
 
 Qwen notes:
@@ -39,10 +45,12 @@ Qwen notes:
 
 ## Soniox notes
 
-Soniox streams speech recognition and translation for both directions. When
-translated voice is enabled, it also uses Soniox TTS. `voice` accepts a stock
-voice name or an existing custom/cloned voice ID; it does not automatically
-clone your microphone voice. Text-only pipelines do not open a TTS session.
+Soniox streams speech recognition and translation for both directions with
+the `stt-rt-v6` model. A configuration saved with `stt-rt-v5` moves to v6 by
+itself, because Soniox removes v5 on December 15, 2026. When translated voice
+is enabled, it also uses Soniox TTS. `voice` accepts a stock voice name or the
+ID of a cloned voice; see **Clone your voice** below. The live stream is never
+cloned automatically. Text-only pipelines do not open a TTS session.
 **My/Their spoken language** can stay on Auto or provide an optional language
 hint.
 
@@ -72,5 +80,31 @@ new speaker context. Keeping a session open does not guarantee that one person
 always receives the same speaker number; different IDs returned by Soniox are
 kept separate.
 
-This integration has local mock-server coverage; paid live Soniox calls have
-not been verified.
+### Clone your voice (Soniox)
+
+Translated speech can use a voice made from a sample of your own voice.
+
+1. Open **Settings → Translation** and click **Clone voice…** next to
+   **Soniox voice**. The Soniox API key must be filled in first.
+2. On the **New voice** tab, type a name.
+3. Click **Record from mic** and read the text shown in the window aloud, in
+   your normal voice. It is about a minute long, and anything else you say
+   works too. Click **Stop recording** when you are done. To use an existing
+   recording instead, click **Choose audio file…**. A clip can be up to
+   2 minutes and 35 MB; one speaker with little background noise works best.
+4. Click **Create voice**. Soniox prepares it within seconds, and the window
+   returns to the **My cloned voices** tab.
+5. Select the voice, click **Use this voice**, and then **Save settings and
+   restart**. **Soniox voice** now holds the voice's ID.
+
+The voice speaks every target language. The same window lists the cloned
+voices of your Soniox project and deletes them. To go back to a stock voice,
+type its name (for example `Daniel`) into **Soniox voice**. The sample is
+uploaded to and stored by Soniox, so use only your own voice or one you have
+permission to use. While you record, a running translation also translates
+what you read; switch **Translate** off first if that matters. An organization
+can hold 20 cloned voices unless Soniox raises the limit.
+
+This integration has local mock-server coverage. Against the live service, the
+`stt-rt-v6` session settings were checked and translated speech in a cloned
+voice was run; the other paths have not been verified live.
