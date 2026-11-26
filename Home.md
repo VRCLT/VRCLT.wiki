@@ -1,4 +1,4 @@
-# VRCLT Wiki
+# VRCLT 2.0
 
 Guides for [VRCLT](https://github.com/VRCLT/VRCLT): real-time voice translation
 and live subtitles for VRChat and Discord. Start with **Installation** and

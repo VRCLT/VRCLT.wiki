@@ -1,17 +1,8 @@
 [English](API-Keys) | [한국어](API-키-발급) | [日本語](APIキーの取得) | [中文](获取-API-密钥)
 
-VRCLT를 쓰려면 사용할 번역 엔진의 API 키가 필요합니다. 기본 엔진은 무료 사용량이 있는
-**Gemini**이며, 다른 엔진은 [번역 엔진](번역-엔진)에서 비교할 수 있습니다. 설정 점검의
-**API 키 받기** 버튼을 누르면 선택한 엔진의 발급 페이지가 열립니다.
+**연결 설정 → 번역 엔진**에서 사용할 서비스의 API 키를 입력하세요. 상대방 자막에 다른 엔진을 선택했다면 그 엔진의 키도 입력해야 합니다. 키는 PC의 설정 파일에 저장됩니다.
 
-캡처는 각 사이트의 영어 화면입니다. 개인 정보는 가렸고, 눌러야 할 곳은 빨간 상자로
-표시했습니다. VRCLT는 키를 `%LOCALAPPDATA%\vrclt\config.yaml`에 평문으로 저장하므로
-키나 이 파일을 다른 사람과 공유하지 마세요.
-
-- [Gemini (Google AI Studio)](#gemini-google-ai-studio)
-- [Qwen (Alibaba Cloud Model Studio)](#qwen-alibaba-cloud-model-studio)
-- [OpenAI](#openai)
-- [Soniox](#soniox)
+Qwen은 키를 발급받은 지역과 워크스페이스에 맞춰 설정하세요.
 
 ## Gemini (Google AI Studio)
 
@@ -27,13 +18,6 @@ VRCLT를 쓰려면 사용할 번역 엔진의 API 키가 필요합니다. 기본
    ![새 키 만들기](https://raw.githubusercontent.com/wiki/VRCLT/VRCLT/images/gemini-create.png)
 
 4. 키를 복사합니다. `AIza`로 시작합니다.
-5. VRCLT에서 **설정 → 번역·언어**를 열고 **사용할 엔진**은 `gemini` 그대로 둔 채
-   **Gemini API 키**에 붙여 넣은 뒤 **설정 저장 및 재시작**을 누릅니다.
-
-   ![VRCLT의 Gemini API 키 입력](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-gemini-ko.png)
-
-Gemini API의 무료 티어는 분당 요청 수 제한이 있지만 개인 사용에는 충분합니다.
-키는 `GEMINI_API_KEY` 환경 변수로도 지정할 수 있습니다.
 
 ## Qwen (Alibaba Cloud Model Studio)
 
@@ -58,19 +42,6 @@ Qwen은 중국 본토처럼 Google 서비스를 쓸 수 없는 곳에서도 동�
 
    ![워크스페이스 메뉴의 workspace ID](https://raw.githubusercontent.com/wiki/VRCLT/VRCLT/images/qwen-workspace.png)
 
-5. VRCLT에서 **설정 → 번역·언어**를 열고 **사용할 엔진**을 `qwen`으로 바꿉니다.
-   **Qwen API 키 (DashScope)**에 키를 붙여 넣고, **Qwen 서버**는 `intl`로 두고(본토
-   키는 `beijing`), **Qwen 워크스페이스 ID**에 워크스페이스 ID를 붙여 넣은 뒤
-   **설정 저장 및 재시작**을 누릅니다.
-
-   ![VRCLT의 Qwen 설정](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-qwen-ko.png)
-
-기본 모델 `qwen3.8-livetranslate-flash-realtime`은 발화 언어를 자동으로 감지하고 화자를
-구분합니다. `qwen3.5-livetranslate-flash-realtime`을 쓴다면 **내 발화 언어**와
-**상대 발화 언어**도 설정하세요. Qwen 3.5는 자동 감지가 없어 비워 두면 영어로 간주합니다.
-`beijing` 서버는 워크스페이스 ID 없이 동작합니다. 키는 `DASHSCOPE_API_KEY` 환경 변수로도
-지정할 수 있습니다.
-
 ## OpenAI
 
 1. [OpenAI Platform](https://platform.openai.com/api-keys)에 로그인해 **API keys**를 엽니다.
@@ -82,16 +53,6 @@ Qwen은 중국 본토처럼 Google 서비스를 쓸 수 없는 곳에서도 동�
    키(`sk-`로 시작)는 한 번만 표시되므로 바로 복사합니다.
 
    ![Create new secret key 창](https://raw.githubusercontent.com/wiki/VRCLT/VRCLT/images/openai-create.png)
-
-4. VRCLT에서 **설정 → 번역·언어**를 열고 **사용할 엔진**을 `openai`로 바꾼 뒤
-   **OpenAI API 키**에 붙여 넣고 **설정 저장 및 재시작**을 누릅니다.
-
-   ![VRCLT의 OpenAI 설정](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-openai-ko.png)
-
-API 사용료는 ChatGPT 구독과 별개로 OpenAI Platform 계정에 청구됩니다.
-gpt-realtime-translate가 말할 수 있는 출력 언어는 13개입니다. 자세한 내용은
-[번역 엔진](번역-엔진)를 참고하세요. 키는 `OPENAI_API_KEY` 환경 변수로도 지정할 수
-있습니다.
 
 ## Soniox
 
@@ -113,17 +74,5 @@ gpt-realtime-translate가 말할 수 있는 출력 언어는 13개입니다. 자
 4. **Billing**에서 잔액을 확인하고 필요하면 충전합니다. 요금은
    [API 요금표](https://soniox.com/pricing)를 확인하세요. 무료 크레딧은 콘솔에 표시되는
    조건에 따릅니다.
-5. VRCLT에서 **설정 → 번역·언어**를 열고 **사용할 엔진**을 `soniox`로 바꾼 뒤
-   **Soniox API 키**에 붙여 넣습니다. 기본값(`stt-rt-v6`, `tts-rt-v2`, 음성 `Daniel`)은
-   그대로 두고 **설정 저장 및 재시작**을 누릅니다.
 
-   ![VRCLT의 Soniox 설정](https://raw.githubusercontent.com/VRCLT/VRCLT/main/docs/images/settings-soniox-ko.png)
-
-환경 변수 `SONIOX_API_KEY`를 쓰려면 키 칸을 비워 두고, 환경 변수를 설정한 뒤 VRCLT를
-완전히 종료했다가 다시 실행합니다. 화자 표시, **무음 중 화자 구분 유지**, 무음 중 과금, 내 목소리 복제는
-[번역 엔진](번역-엔진)에서 설명합니다.
-
-## 다음 단계
-
-대시보드로 돌아가면 설정 점검에 API 키가 준비됨으로 표시됩니다. 이어서
-[설치](설치)의 첫 실행 단계를 진행하세요.
+[VRCLT 2.0](https://github.com/VRCLT/VRCLT/blob/v2.0.0/README.ko.md)
